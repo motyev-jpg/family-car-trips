@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d3557">
+<title>יומן נסיעות הרכב</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <p id="setup" class="message error" hidden>האפליקציה עוד לא מחוברת לגיליון. יש להדביק את כתובת ה-Web app בקובץ config.js.</p>
+  <p id="message" class="message" role="status" hidden></p>
+
+  <section data-view="home">
+    <h1>יומן נסיעות הרכב</h1>
+    <form id="login-form" novalidate>
+      <label for="login-car">מספר רכב</label>
+      <div class="plate"><input id="login-car" name="car" inputmode="numeric" autocomplete="on" maxlength="10" dir="ltr"></div>
+      <label for="login-phone">מספר טלפון</label>
+      <input id="login-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" dir="ltr">
+      <div id="password-step" hidden>
+        <label for="login-password">סיסמא</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="100" dir="ltr">
+      </div>
+      <button class="primary">כניסה</button>
+    </form>
+    <button class="secondary" type="button" data-go="addCar">הוסף רכב</button>
+  </section>
+
+  <section data-view="addCar" hidden>
+    <h1>הוספת רכב</h1>
+    <form id="car-form" novalidate>
+      <label for="new-car">מספר רכב</label>
+      <div class="plate"><input id="new-car" inputmode="numeric" autocomplete="off" maxlength="10" dir="ltr"></div>
+      <label for="new-phone">מספר הטלפון של המנהל</label>
+      <input id="new-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" dir="ltr">
+      <label for="new-password">סיסמת המנהל</label>
+      <input id="new-password" type="password" autocomplete="new-password" maxlength="100" dir="ltr" aria-describedby="new-password-hint">
+      <p id="new-password-hint" class="hint">לפחות 4 תווים</p>
+      <button class="primary">יצירת רכב חדש</button>
+    </form>
+    <button class="secondary" type="button" data-go="home">חזרה לעמוד הראשי</button>
+  </section>
+
+  <section data-view="setPassword" hidden>
+    <h1>הגדרת סיסמא</h1>
+    <p class="who" data-who></p>
+    <form id="password-form" novalidate>
+      <label for="password-1">סיסמא חדשה</label>
+      <input id="password-1" type="password" autocomplete="new-password" maxlength="100" dir="ltr" aria-describedby="password-hint">
+      <p id="password-hint" class="hint">לפחות 4 תווים</p>
+      <label for="password-2">הקלדת הסיסמא שוב</label>
+      <input id="password-2" type="password" autocomplete="new-password" maxlength="100" dir="ltr">
+      <button class="primary">שמור</button>
+    </form>
+    <button class="secondary" type="button" data-go="home">חזרה לעמוד הראשי</button>
+  </section>
+
+  <section data-view="trip" hidden>
+    <h1>דיווח נסיעה</h1>
+    <p class="who" data-who></p>
+    <form id="trip-form" novalidate>
+      <label for="destination">לאן אני נוסע</label>
+      <input id="destination" type="text" autocomplete="off" maxlength="500">
+      <label for="trip-note">הערה (לא חובה)</label>
+      <textarea id="trip-note" rows="3" maxlength="500"></textarea>
+      <button class="primary">דווח התחלת נסיעה</button>
+    </form>
+    <button class="secondary" type="button" data-go="home">יציאה</button>
+  </section>
+
+  <section data-view="tripDone" hidden>
+    <h1>הנסיעה נרשמה</h1>
+    <dl id="trip-summary"></dl>
+    <button class="primary" type="button" data-go="home">לעמוד הראשי</button>
+  </section>
+
+  <section data-view="manager" hidden>
+    <h1>ניהול הרכב</h1>
+    <p class="who" data-who></p>
+    <button class="choice" type="button" id="open-history">צפיה בהסטוריה</button>
+    <button class="choice" type="button" id="open-drivers">ניהול נהגים</button>
+    <button class="secondary" type="button" data-go="home">יציאה</button>
+  </section>
+
+  <section data-view="history" hidden>
+    <h1>הסטורית נסיעות</h1>
+    <ol id="trips" class="records"></ol>
+    <button class="secondary" type="button" data-go="manager">חזרה</button>
+  </section>
+
+  <section data-view="drivers" hidden>
+    <h1>ניהול נהגים</h1>
+    <ul id="drivers" class="records"></ul>
+    <button class="secondary" type="button" data-go="manager">חזרה</button>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

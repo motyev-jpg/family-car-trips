@@ -1,0 +1,114 @@
+:root {
+  --ink: #18263a;
+  --muted: #566479;
+  --paper: #eef1f5;
+  --card: #ffffff;
+  --line: #a9b4c2;
+  --plate: #ffcb1f;
+  --blue: #1d4e9e;
+  --good: #17603a;
+  --good-bg: #dff3e6;
+  --bad: #9c1c1c;
+  --bad-bg: #fde6e4;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 Rubik, "Segoe UI", Arial, sans-serif;
+}
+main {
+  max-width: 30rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+h1 { margin: 0 0 1.25rem; font-size: 1.75rem; line-height: 1.2; font-weight: 700; }
+h1:focus { outline: none; }
+label { display: block; margin: 1rem 0 .35rem; font-weight: 500; }
+input, textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: .6rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+textarea { resize: vertical; }
+input[dir="ltr"] { text-align: right; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* שדה מספר הרכב נראה כמו לוחית רישוי */
+.plate {
+  display: flex;
+  direction: ltr;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--plate);
+}
+.plate::before { content: ""; flex: 0 0 1.75rem; background: var(--blue); }
+.plate:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.plate input {
+  min-width: 0;
+  min-height: 4rem;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.hint { margin: .3rem 0 0; color: var(--muted); font-size: .9375rem; }
+.who { margin: -.75rem 0 1rem; color: var(--muted); }
+
+button {
+  min-height: 3rem;
+  padding: .6rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: progress; }
+.primary, .secondary, .choice { display: block; width: 100%; }
+.primary { margin-top: 1.5rem; background: var(--ink); color: #fff; }
+.primary:hover { background: #26405f; }
+.secondary { margin-top: .75rem; border-color: var(--line); background: transparent; color: var(--ink); }
+.secondary:hover, .small:hover { background: #dfe5ec; }
+.choice {
+  min-height: 4.5rem;
+  margin-top: .75rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.25rem;
+}
+.choice:hover { background: #26405f; }
+.small { min-height: 2.75rem; border-color: var(--line); background: var(--card); color: var(--ink); }
+.small.confirm { border-color: var(--bad); background: var(--bad); color: #fff; }
+
+.message { margin: 0 0 1.25rem; padding: .75rem 1rem; border-radius: 8px; background: var(--good-bg); color: var(--good); font-weight: 500; }
+.message.error { background: var(--bad-bg); color: var(--bad); }
+
+dl { margin: 0; }
+dt { color: var(--muted); font-size: .9375rem; }
+dd { margin: 0 0 .75rem; font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.records { margin: 0 0 1rem; padding: 0; list-style: none; }
+.records > li { padding: 1rem 0; border-top: 1px solid var(--line); }
+.records .destination { margin: 0; font-size: 1.1875rem; font-weight: 700; overflow-wrap: anywhere; }
+.records .meta { margin: 0; color: var(--muted); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.records .note { margin: .35rem 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.records textarea { min-height: 2.75rem; }
+.records .save { display: flex; align-items: center; gap: .75rem; margin-top: .5rem; }
+.driver { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.driver p { margin: 0; }
+.driver .phone { font-size: 1.125rem; font-weight: 500; }
