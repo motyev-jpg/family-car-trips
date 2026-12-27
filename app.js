@@ -14,6 +14,24 @@ let entry = null;        // הרכב והטלפון שנבדקו בעמוד הר
 let tripId = null;
 let backEntry = false;
 
+// ---------- הרכב והטלפון האחרונים במכשיר הזה ----------
+
+const LAST_ENTRY = 'last-entry';
+
+function rememberEntry() {
+  // בגלישה פרטית האחסון עלול להיות חסום, ואז פשוט לא מציעים כלום.
+  try { localStorage.setItem(LAST_ENTRY, JSON.stringify(entry)); } catch {}
+}
+
+function suggestLastEntry() {
+  try {
+    const last = JSON.parse(localStorage.getItem(LAST_ENTRY));
+    if (!last) return;
+    $('login-car').value = formatCar(digits(last.car));
+    $('login-phone').value = digits(last.phone);
+  } catch {}
+}
+
 // ---------- תקשורת ----------
 
 class ApiError extends Error {
@@ -132,6 +150,7 @@ onSubmit('login-form', 'בודק...', async () => {
   if ($('password-step').hidden) {
     const { next } = await api('check', { car, phone });
     entry = { car, phone };
+    rememberEntry();
     if (next === 'setPassword') {
       $('password-form').reset();
       show('setPassword');
@@ -288,4 +307,5 @@ window.addEventListener('popstate', () => {
   if (view !== 'home') show(PARENT[view]);
 });
 
+suggestLastEntry();
 $('setup').hidden = Boolean(window.API_URL);
